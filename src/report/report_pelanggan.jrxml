@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report_pelanggan" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c134c83c-726b-4f18-bba9-f55c2b30941b">
+
+    <property name="ireport.zoom" value="1.0"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+
+    <!-- Query to fetch data from tmpelanggan -->
+    <queryString>
+        <![CDATA[
+        SELECT tmpelanggan.id, tmpelanggan.kode, tmpelanggan.nama, tmpelanggan.alamat, tmpelanggan.no_telp
+        FROM tmpelanggan
+        ]]>
+    </queryString>
+
+    <!-- Fields mapping from query result -->
+    <field name="id" class="java.lang.Integer"/>
+    <field name="kode" class="java.lang.String"/>
+    <field name="nama" class="java.lang.String"/>
+    <field name="alamat" class="java.lang.String"/>
+    <field name="no_telp" class="java.lang.String"/>
+
+    <!-- Grouping section is not needed for this case, as we do not need to group by fields -->
+
+    <background>
+        <band splitType="Stretch"/>
+    </background>
+
+<title>
+    <band height="130">
+
+        <!-- BACKGROUND ORANGE -->
+        <rectangle>
+            <reportElement
+                x="0"
+                y="0"
+                width="555"
+                height="90"
+                backcolor="#F5721B"
+                mode="Opaque"/>
+        </rectangle>
+
+        <!-- LOGO KIRI -->
+        <image>
+            <reportElement
+                x="20"
+                y="15"
+                width="60"
+                height="60"/>
+            <imageExpression><![CDATA["src/inventori_barang/img/icon.png"]]></imageExpression>
+        </image>
+
+        <!-- JUDUL UTAMA -->
+        <staticText>
+            <reportElement
+                x="100"
+                y="20"
+                width="355"
+                height="30"
+                forecolor="#FFFFFF"/>
+            <textElement textAlignment="Center">
+                <font size="22" isBold="true"/>
+            </textElement>
+            <text><![CDATA[DAILY BOX]]></text>
+        </staticText>
+
+        <!-- ALAMAT -->
+        <textField isStretchWithOverflow="true">
+            <reportElement
+                x="100"
+                y="50"
+                width="355"
+                height="40"
+                forecolor="#FFFFFF"/>
+            <textElement textAlignment="Center">
+                <font size="10"/>
+            </textElement>
+            <textFieldExpression><![CDATA[
+"Jl. Raya Duri Kosambi, Kec. Cengkareng,\n" +
+"Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta"
+            ]]></textFieldExpression>
+        </textField>
+
+        <!-- JUDUL LAPORAN (KHUSUS PELANGGAN) -->
+        <staticText>
+            <reportElement
+                x="0"
+                y="100"
+                width="555"
+                height="25"/>
+            <textElement textAlignment="Center">
+                <font size="18" isBold="true"/>
+            </textElement>
+            <text><![CDATA[Laporan Data Pelanggan]]></text>
+        </staticText>
+
+    </band>
+</title>
+
+
+    <!-- Column Header Section -->
+    <columnHeader>
+        <band height="30" splitType="Stretch">
+            <!-- Rectangle untuk Background pada KODE -->
+            <rectangle>
+                <reportElement mode="Opaque" x="0" y="10" width="68" height="20" backcolor="#ff924a" uuid="765dff47-d9a6-46f4-bafe-904ad6224c93"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="0" y="10" width="68" height="20" backcolor="#ff924a" uuid="94463579-3842-4bc8-8e52-91bf37651441"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[KODE]]></text>
+            </staticText>
+
+            <!-- Rectangle untuk Background pada NAMA -->
+            <rectangle>
+                <reportElement x="68" y="10" width="236" height="20" backcolor="#ff924a" uuid="60ea7e73-403f-4ecc-9dfd-aff2c593227d"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="68" y="10" width="236" height="20" backcolor="#ff924a" uuid="1dac0558-d146-40fa-b98f-314934174f61"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[NAMA]]></text>
+            </staticText>
+
+            <!-- Rectangle untuk Background pada ALAMAT -->
+            <rectangle>
+                <reportElement x="304" y="10" width="151" height="20" backcolor="#ff924a" uuid="c179f7d4-ea96-48f8-b3a7-c45bf47526af"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="304" y="10" width="151" height="20" backcolor="#ff924a" uuid="27f892f9-6f3b-44d9-92e9-64b9fe0c6d47"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[ALAMAT]]></text>
+            </staticText>
+
+            <!-- Rectangle untuk Background pada NO_TELP -->
+            <rectangle>
+                <reportElement x="455" y="10" width="100" height="20" backcolor="#ff924a" uuid="a65767bd-e73f-4a1a-8d6b-693f97cf491e"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="455" y="10" width="100" height="20" backcolor="#ff924a" uuid="80cc1f84-3ec8-42d2-a93a-dd7761a65e0d"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[NO TELP]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- Detail Section (Data rows) -->
+<detail>
+    <band height="20" splitType="Stretch">
+        <textField>
+            <reportElement x="2" y="0" width="219" height="20" uuid="83e2ec43-472e-40a3-beed-443346a3402f"/>
+            <textElement verticalAlignment="Middle"/>
+            <textFieldExpression><![CDATA[$F{kode}]]></textFieldExpression>
+        </textField>
+
+        <textField>
+            <reportElement x="70" y="0" width="141" height="20" uuid="e63e1cdc-84da-4bdb-9795-5100b004a3ed"/>
+            <textElement verticalAlignment="Middle"/>
+            <textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+        </textField>
+
+        <!-- Increase the width for ALAMAT to display full address -->
+        <textField>
+            <reportElement x="306" y="0" width="151" height="20" uuid="66843d22-7461-48ea-8cf9-5aed20510041"/>
+            <textElement verticalAlignment="Middle"/>
+            <textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
+        </textField>
+
+        <textField>
+            <reportElement x="457" y="0" width="61" height="20" uuid="87389b0a-ae80-4b8c-bc4a-a109ab2ef536"/>
+            <textElement verticalAlignment="Middle"/>
+            <textFieldExpression><![CDATA[$F{no_telp}]]></textFieldExpression>
+        </textField>
+
+        <!-- Rectangle borders -->
+        <rectangle>
+            <reportElement mode="Transparent" x="0" y="0" width="68" height="20" uuid="e9155061-953c-4195-bf4a-a5f437e44d5d"/>
+        </rectangle>
+        <rectangle>
+            <reportElement mode="Transparent" x="68" y="0" width="236" height="20" uuid="2adb5ca0-f2cc-4785-8801-c18651919c79"/>
+        </rectangle>
+        <rectangle>
+            <reportElement mode="Transparent" x="304" y="0" width="151" height="20" uuid="70e7eed7-1b31-4b75-a991-84101190c056"/>
+        </rectangle>
+        <rectangle>
+            <reportElement mode="Transparent" x="455" y="0" width="100" height="20" uuid="a1a170d1-9d89-4e8c-8a96-d174903f69ea"/>
+        </rectangle>
+    </band>
+</detail>
+
+<pageFooter>
+    <band height="150">
+
+        <!-- Tanggal + Hari -->
+        <textField>
+            <reportElement
+                x="300"
+                y="10"
+                width="250"
+                height="20"/>
+            <textElement textAlignment="Center" verticalAlignment="Middle"/>
+            <textFieldExpression><![CDATA[
+                "Jakarta, " +
+                new java.text.SimpleDateFormat(
+                    "EEEE dd MMMM yyyy",
+                    new java.util.Locale("id","ID")
+                ).format(new java.util.Date())
+            ]]></textFieldExpression>
+        </textField>
+
+        <!-- Nama Mahasiswa -->
+        <staticText>
+            <reportElement
+                x="300"
+                y="35"
+                width="250"
+                height="20"/>
+            <textElement textAlignment="Center" verticalAlignment="Middle"/>
+            <text><![CDATA[Admin]]></text>
+        </staticText>
+
+        <!-- Spasi Tanda Tangan -->
+        <staticText>
+            <reportElement
+                x="300"
+                y="60"
+                width="250"
+                height="40"/>
+            <textElement textAlignment="Center"/>
+            <text><![CDATA[]]></text>
+        </staticText>
+
+        <!-- Nama Dosen -->
+        <staticText>
+            <reportElement
+                x="300"
+                y="105"
+                width="250"
+                height="20"/>
+            <textElement textAlignment="Center" verticalAlignment="Middle"/>
+            <text><![CDATA[Indah Rizki Amelia]]></text>
+        </staticText>
+
+    </band>
+</pageFooter>
+
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

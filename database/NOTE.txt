@@ -1,0 +1,75 @@
+Versi yang saya gunakan untuk membuat aplikasi ini adalah:
+
+• IDE Apache NetBeans 21
+• Java Development Kit(JDK) 11
+
+Konfigurasi
+import databasenya terlebih dahulu di localhost/phpmyadmin jika tidak tau:
+1.buat new database ketik "inventori_gudang"
+2. ke import cari file databasenya di inventori_barang/database/
+3.klik database inventori_gudang.sql
+4.klik export
+
+Untuk menggunakan aplikasi ini, silahkan setting databasenya terlebih dahulu. Buka project di Apache NetBeans - inventori_barang > Source Packages > inventori_barang kemudian ubah file koneksi.java dan sesuaikan dengan yang Anda gunakan, seperti berikut ini:
+- connURL = URL koneksi yang terhubung ke database, contoh jika nama databasenya inventori maka URLnya menjadi "jdbc:mysql://localhost:3306/inventori_gudang?autoReconnect=true&useSSL=false" + "&useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC"
+- user = nama user di database
+- password = password untuk user di database
+
+Default username dan password yang digunakan untuk login :
+- Username : wizdan
+- Password : 12345
+
+Fitur Aplikasi
+Adapun beberapa fitur yang tersedia pada aplikasi ini adalah sebagai berikut:
+
+• Kelola data master berupa:
+  - Supplier
+  - Pelanggan
+  - Pegawai
+  - Barang
+  - Kategori Barang
+  - Transaksi Barang Masuk
+  - Transaksi Barang Keluar
+• Cetak Laporan:
+  - Persediaan Barang
+  - Barang Masuk
+  - Barang Keluar
+  - Ubah nama, username, status dan password
+
+note : saya sudah mencoba bikin tabel harga di ui dan nama perusahaan di laporan tapi maaf saya tidak bisa membuatnya sebagai gantinya saya bikin fitur ketegori barang, supplier dan pelanggan🙏
+
+CARA MENGGUNAKKAN APLIKASI:
+
+DASHBOARD
+• akun 	: untuk melihat akun yg sedang login klik dulu profilenya
+• master: untuk kelola data
+	- klik supplier jika ingin tambah/ubah/hapus/refresh supplier (tombol cancelnya di tombol x ya)
+	- klik pelanggan jika ingin tambah/ubah/hapus/refresh pelanggan (tombol cancelnya di tombol x ya)
+	- klik pegawai jika ingin tahu ada berapa pegawai dan ingin tambah/ubah/hapus/refresh pegawai bisa juga jika ingin mengaktifkan/menonaktifkan pegawai (tombol cancelnya di tombol x atas kanan ya)
+	- klik barang jika ingin melihat ada berapa barang dan jika ingin tambah/ubah/hapus/refresh barang (tombol cancelnya di tombol x ya)
+	- klik kategori barang jika ingin melihat kategori barang dan ingin tambah/ubah/hapus/refresh kategori barang (tombol cancelnya di tombol x ya)
+• transaksi:- klik transaksi masuk jika ingin memasukkan barang
+		1.pilih nama supplier terserah bebas
+		2.ketik kode barang yang ingin dimasukkan (kode barangnya boleh abjad besar/kecil)
+		3.ketik jumlahnya lalu klik ok
+		4.bisa bebas beda-beda barang lalu klik simpan transaksi klik ok habis itu tunggu akan ada laporan transaksi masuk
+		5.kalo mau hapus riwayat di tabel klik hapus semua/hapus yang terpilih
+		6.jika inputannya tidak kosong bisa klik bersihkan inputan transaksi
+	    - klik transaksi keluar jika ingin mengeluarkan barang
+		1.pilih nama supplier terserah bebas
+		2.ketik kode barang yang ingin dikeluarkan (kode barangnya boleh abjad besar/kecil)
+		3.ketik jumlahnya lalu klik ok
+		4.bisa bebas beda-beda barang lalu klik simpan transaksi klik ok habis itu tunggu akan ada laporan transaksi keluar
+		5.kalo mau hapus riwayat di tabel klik hapus semua/hapus yang terpilih
+		6.jika inputannya tidak kosong bisa klik bersihkan inputan transaksi
+• cetak laporan:- klik laporan
+		1. jika pilih persediaan barang tidak bisa memilih dari tanggal berapa samapai tanggal berapa lalu klik cetak habis itu tunggu ada laporan keluar
+		2. jika pilih barang masuk bisa memilih dari tanggal berapa samapai tanggal berapa lalu klik cetak habis itu tunggu ada laporan keluar
+		3. jika pilih barang keluar bisa memilih dari tanggal berapa samapai tanggal berapa lalu klik cetak habis itu tunggu ada laporan keluar
+• keluar: untuk mengunci aplikasi dan kembali ke menu login
+• jika sudah di menu login jika ingin keluar dari aplikasinya klik tombol x kanan atas
+• di sebelah text inventori gudang itu hanya shortcut:
+  - barang masuk (shortcut transaksi barang masuk)
+  - barang keluar (shortcut transaksi barang keluar)
+  - cetak laporan (shortcut cetak laporan)
+  - logo kunci (untuk mengunci aplikasi)
